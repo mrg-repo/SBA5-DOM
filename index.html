@@ -9,5 +9,30 @@
 </head>
 <body>
     <h1>My Personal Blog</h1>
+    
+    <main>
+    <section>
+        <h2>New Post</h2>
+            
+        <form id="postForm" novalidate>
+
+            <label for="title">Title</label>
+            <input type="text" id="title" required>
+            <span id="titleError" class="error"></span>
+
+            <label for="content">Content</label>
+            <textarea id="content" rows="8" required></textarea>
+            <span id="contentError" class="error"></span>
+
+            <button type="submit" id="submitButton">Add Post</button>
+       
+        </form>
+    </section>
+     <section>
+      <h2>My Posts</h2>
+      <ul id="postList"></ul>
+    </section>
+  </main>
+
 </body>
 </html>

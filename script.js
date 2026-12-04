@@ -16,6 +16,9 @@ try {
   posts = [];
 }
 
+//Holds the id of the post I am trying to edit, (null means nothing is being edited)
+let editingId = null;
+
 // Save posts to localStorage
 function savePosts() {
   localStorage.setItem("posts", JSON.stringify(posts));
@@ -74,7 +77,7 @@ function validateForm() {
   return isValid;
 }
 
-// Event Listener for Form Submission (To submit new posts)
+// Event Listener for Form Submission (Submits New and Edited Posts)
 postForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -82,15 +85,53 @@ postForm.addEventListener("submit", function (event) {
     return;
   }
 
-  const post = {
-    id: Date.now(),
-    title: titleInput.value,
-    content: contentInput.value,
-    timestamp: new Date().toLocaleString(),
-  };
+// update the post being edited, or add a new one
+  if (editingId) {
+    const post = posts.find(function (post) {
+      return post.id === editingId;
+    });
+    post.title = titleInput.value;
+    post.content = contentInput.value;
 
-  posts.push(post);
+    editingId = null;
+    submitButton.textContent = "Add Post";
+  } else {
+    const post = {
+      id: Date.now(),
+      title: titleInput.value,
+      content: contentInput.value,
+      timestamp: new Date().toLocaleString(),
+    };
+
+    posts.push(post);
+  }
+
   renderPosts();
   postForm.reset();
 });
 
+// Handle Delete and Edit clicks on posts (event delegation)
+postList.addEventListener("click", function (event) {
+  if (event.target.classList.contains("delete-button")) {
+    const id = Number(event.target.closest("li").dataset.id);
+
+    posts = posts.filter(function (post) {
+      return post.id !== id;
+    });
+
+    renderPosts();
+  }
+
+  // Handle Edit clicks
+  if (event.target.classList.contains("edit-button")) {
+    const id = Number(event.target.closest("li").dataset.id);
+    const post = posts.find(function (post) {
+      return post.id === id;
+    });
+
+    titleInput.value = post.title;
+    contentInput.value = post.content;
+    editingId = id;
+    submitButton.textContent = "Update Post";
+  }
+});

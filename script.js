@@ -135,3 +135,16 @@ postList.addEventListener("click", function (event) {
     submitButton.textContent = "Update Post";
   }
 });
+
+// Clears error messages after the user types
+titleInput.addEventListener("input", function () {
+  if (!titleInput.validity.valueMissing) {
+    titleError.textContent = "";
+  }
+});
+
+contentInput.addEventListener("input", function () {
+  if (!contentInput.validity.valueMissing) {
+    contentError.textContent = "";
+  }
+});

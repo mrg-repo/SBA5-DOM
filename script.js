@@ -51,6 +51,46 @@ function renderPosts() {
     postList.appendChild(li);
   }
 }
-
 renderPosts();
+
+
+// Check that title and content are filled in (Validation)
+function validateForm() {
+  let isValid = true;
+
+  if (titleInput.validity.valueMissing) {
+    titleError.textContent = "Please add a title for your post.";
+    isValid = false;
+  } else {
+    titleError.textContent = "";
+  }
+
+  if (contentInput.validity.valueMissing) {
+    contentError.textContent = "Please add content for your post.";
+    isValid = false;
+  } else {
+    contentError.textContent = "";
+  }
+  return isValid;
+}
+
+// Event Listener for Form Submission (To submit new posts)
+postForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  if (!validateForm()) {
+    return;
+  }
+
+  const post = {
+    id: Date.now(),
+    title: titleInput.value,
+    content: contentInput.value,
+    timestamp: new Date().toLocaleString(),
+  };
+
+  posts.push(post);
+  renderPosts();
+  postForm.reset();
+});
 

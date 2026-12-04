@@ -6,7 +6,7 @@ This is a blog where I can write posts, save them, and manage them right in the 
 
 ## How to Run
 
-Open `index.html` in a browser. Nothing else is needed. You can also view it live on GitHub Pages: [link added after Pages is set up]
+Open `index.html` in a browser. Nothing else is needed. You can also view it live on GitHub Pages: https://mrg-repo.github.io/SBA5-DOM/
 
 ## Reflection
 
